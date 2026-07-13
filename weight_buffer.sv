@@ -1,0 +1,28 @@
+module weight_buffer #(parameter N = 4)(
+    input Clk,
+    input reset,
+    output wire signed[N-1:0][7:0] weight_out,
+    input [1:0]cycle_count,
+    input [1:0]tile_row,
+    input [1:0]tile_col,
+    input [31:0]weight_in,
+    input [5:0]address,
+    input wri_en
+);
+    reg signed[7:0] weight_array [15:0][15:0];
+    genvar i;
+    wire [3:0]matrix_row = tile_row * N;
+    wire [3:0]matrix_col = tile_col * N;
+    generate
+        for(i=0; i<N; i++) begin
+            assign weight_out[i] = weight_array[matrix_row+i][matrix_col+N-1-cycle_count];
+        end
+    endgenerate
+    always_ff @(posedge Clk) begin
+        if (wri_en)begin
+            for(int k = 0; k<N; k++)begin
+                weight_array[address[5:2]][address[1:0]*4 + k] <= weight_in[8*k +: 8];
+            end
+        end
+    end
+endmodule
