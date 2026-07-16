@@ -5,7 +5,7 @@ module weight_buffer #(parameter N = 4)(
     input [1:0]cycle_count,
     input [1:0]tile_row,
     input [1:0]tile_col,
-    input [31:0]weight_in,
+    input signed [31:0]weight_in,
     input [5:0]address,
     input wri_en
 );
