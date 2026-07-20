@@ -103,7 +103,6 @@ module weight_buffer_tb;
         read_matrix(1, 0, {8'sd112, 8'sd96, 8'sd80, 8'sd64, 8'sd113, 8'sd97, 8'sd81, 8'sd65, 8'sd114, 8'sd98, 8'sd82, 8'sd66, 8'sd115, 8'sd99, 8'sd83, 8'sd67});
         read_matrix(3, 3, {8'sd252, 8'sd236, 8'sd220, 8'sd204, 8'sd253, 8'sd237, 8'sd221, 8'sd205, 8'sd254, 8'sd238, 8'sd222, 8'sd206, 8'sd255, 8'sd239, 8'sd223, 8'sd207});
         if (errors == 0) $display("\nAll tests passed!");
-        if (errors == 0) $display("\nAll tests passed!");
         else             $display("\n%0d test(s) FAILED", errors);
         $finish;
     end
