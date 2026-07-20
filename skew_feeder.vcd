@@ -1,0 +1,178 @@
+$date
+	Mon Jul 20 18:33:02 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module skew_feeder_tb $end
+$var wire 32 ! signal_out [31:0] $end
+$var reg 1 " Clk $end
+$var reg 1 # reset $end
+$var reg 32 $ signal_in [31:0] $end
+$var integer 32 % cycle_errors [31:0] $end
+$var integer 32 & errors [31:0] $end
+$var integer 32 ' i [31:0] $end
+$scope module testFeeder $end
+$var wire 1 " Clk $end
+$var wire 1 # reset $end
+$var wire 32 ( signal_in [31:0] $end
+$var wire 32 ) signal_out [31:0] $end
+$var parameter 32 * N $end
+$var parameter 32 + WIDTH $end
+$var integer 32 , i [31:0] $end
+$var integer 32 - j [31:0] $end
+$scope begin genblk1[0] $end
+$var parameter 2 . k $end
+$upscope $end
+$scope begin genblk1[1] $end
+$var parameter 2 / k $end
+$upscope $end
+$scope begin genblk1[2] $end
+$var parameter 3 0 k $end
+$upscope $end
+$upscope $end
+$scope task check_skew $end
+$var reg 32 1 expected [31:0] $end
+$var reg 32 2 in [31:0] $end
+$upscope $end
+$scope task do_reset $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10 0
+b1 /
+b0 .
+b1000 +
+b100 *
+$end
+#0
+$dumpvars
+bx 2
+bx 1
+bx -
+bx ,
+bx )
+bx (
+bx '
+b0 &
+bx %
+bx $
+1#
+0"
+bx !
+$end
+#5000
+b0xxxxxxxx !
+b0xxxxxxxx )
+b0 1
+b11000000100000000100000000 2
+b11 -
+b11 ,
+1"
+#10000
+b0 !
+b0 )
+b0 %
+b11000000100000000100000000 $
+b11000000100000000100000000 (
+0#
+0"
+#11000
+b100 '
+#15000
+b100000000 !
+b100000000 )
+b100000101 1
+b1000000001110000011000000101 2
+b11 -
+b11 ,
+1"
+#20000
+b100000101 !
+b100000101 )
+b1000000001110000011000000101 $
+b1000000001110000011000000101 (
+0"
+#21000
+b100 '
+#25000
+b100000011000000101 !
+b100000011000000101 )
+b100000011000001001 1
+b1100000010110000101000001001 2
+b11 -
+b11 ,
+1"
+#30000
+b100000011000001001 !
+b100000011000001001 )
+b1100000010110000101000001001 $
+b1100000010110000101000001001 (
+0"
+#31000
+b100 '
+#35000
+b11000001110000101000001001 !
+b11000001110000101000001001 )
+b11000001110000101000001101 1
+b10000000011110000111000001101 2
+b11 -
+b11 ,
+1"
+#40000
+b11000001110000101000001101 !
+b11000001110000101000001101 )
+b10000000011110000111000001101 $
+b10000000011110000111000001101 (
+0"
+#41000
+b100 '
+#45000
+b1000000010110000111000001101 !
+b1000000010110000111000001101 )
+b1000000010110000111000000000 1
+b0 2
+b11 -
+b11 ,
+1"
+#50000
+b1000000010110000111000000000 !
+b1000000010110000111000000000 )
+b0 $
+b0 (
+0"
+#51000
+b100 '
+#55000
+b1100000011110000000000000000 !
+b1100000011110000000000000000 )
+b1100000011110000000000000000 1
+b11 -
+b11 ,
+1"
+#60000
+0"
+#61000
+b100 '
+#65000
+b10000000000000000000000000000 !
+b10000000000000000000000000000 )
+b10000000000000000000000000000 1
+b11 -
+b11 ,
+1"
+#70000
+0"
+#71000
+b100 '
+#75000
+b0 !
+b0 )
+b11 -
+b11 ,
+1"

@@ -10,7 +10,7 @@ module activation_buffer_tb;
     reg [5:0]address;
     reg wri_en;
 
-    // === Outputs from PE ===
+    // === Outputs ===
     wire signed[3:0][7:0] activ_out;
 
     // === Error Count ===

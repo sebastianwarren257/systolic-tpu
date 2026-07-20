@@ -8,7 +8,7 @@ module systolic_array_tb;
     reg signed[3:0][7:0] activ_in;
     reg signed[3:0][31:0] psum_in;
 
-    // === Outputs from PE ===
+    // === Outputs ===
     wire signed[3:0][31:0] psum_out;
 
     // === Error Count ===
