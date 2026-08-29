@@ -20,6 +20,7 @@ module tpu_top #(parameter N = 4)(
     wire signed[N-1:0][7:0] activ_out;
     wire signed[N-1:0][31:0] accumulator_out;
     wire signed[N-1:0][31:0] accumulator_in;
+    wire signed [N-1:0][31:0] accumulator_in_reordered;
     //Accumulator/Activation Skew Wires
     wire signed [N-1:0][7:0] activ_signal_out;
     wire signed [N-1:0][31:0] accumulator_signal_out;
@@ -73,7 +74,7 @@ module tpu_top #(parameter N = 4)(
     accumulator_buffer Accumulator_Buffer(
         .Clk(Clk),
         .reset(reset),
-        .psum_in(accumulator_in),
+        .psum_in(accumulator_in_reordered),
         .tile_row(i),
         .tile_col(j),
         .cycle_count(cycle_count),
@@ -95,10 +96,10 @@ module tpu_top #(parameter N = 4)(
         .psum_in(feedback_en ? accumulator_signal_out : '0),
         .psum_out(psum_signal_out)
     );
-    genvar g;
+    genvar g, x;
     generate
         for(g = 0; g < N; g++) begin //reverses signal to allow for deskew to occur.
-            assign deskew_in[g] = psum_signal_out[N-1-g];
+            assign deskew_in[g] = psum_signal_out[N-g-1];
         end
     endgenerate
     skew_feeder #(.N(N), .WIDTH(32)) Deskew(
@@ -107,4 +108,9 @@ module tpu_top #(parameter N = 4)(
         .signal_in(deskew_in),
         .signal_out(accumulator_in)
     );
+    generate
+        for(x = 0; x < N; x++) begin
+            assign accumulator_in_reordered[x] = accumulator_in[N-1-x];
+        end
+    endgenerate
 endmodule

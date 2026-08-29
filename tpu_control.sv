@@ -20,11 +20,17 @@ module tpu_control #(parameter N =4)(
             compute_counter <= 1;
         end
         else state <= nextstate;
-        if(state == LOAD_W || state == STORE) begin
+        if(state == LOAD_W) begin
             cycle_count <= cycle_count + 1;
         end
         if(state == COMPUTE) begin
             compute_counter <= compute_counter + 1;
+            if(compute_counter <= 4 || compute_counter >= 8) begin
+                cycle_count <= cycle_count + 1;
+            end
+            if(compute_counter==7)begin
+                cycle_count <= 0;
+            end
         end
         if(state == STORE && nextstate != STORE) begin
             i <= i + 1;
@@ -54,28 +60,31 @@ module tpu_control #(parameter N =4)(
                 if(start) nextstate = LOAD_W;
             end
             LOAD_W: begin
+                load_phase = 1;
                 if(cycle_count == N-1) nextstate = COMPUTE;
                 else begin
                     nextstate = LOAD_W;
-                    load_phase = 1;
                 end
             end
             COMPUTE: begin
                 if(k > 0) feedback_en = 1;
                 load_phase = 0;
+                if(compute_counter >= 8) begin
+                    acc_wri_en = 1;
+                end
                 if(compute_counter == 3*N - 1) begin
                     nextstate = STORE;
                 end
             end
             STORE: begin
-                acc_wri_en = 1;
-                if(cycle_count == N-1) begin
+                //acc_wri_en = 1;
+                //if(cycle_count == N-1) begin
                     if(i == N-1)begin
                         if(k == N-1 && j == N-1)begin
                             nextstate = DONE;
                         end else nextstate = LOAD_W;
                     end else nextstate = COMPUTE;
-                end
+                //end
             end
             DONE: begin
                 done = 1;

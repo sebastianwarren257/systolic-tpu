@@ -1,0 +1,323 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x64e074cb0d10 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x64e074cb0ea0 .scope module, "deskew_test_tb" "deskew_test_tb" 3 2;
+ .timescale -9 -12;
+v0x64e074cddc00_0 .var "Clk", 0 0;
+v0x64e074cddd10_0 .net/s "accumulator_in", 127 0, L_0x64e074cdefc0;  1 drivers
+v0x64e074cdde00_0 .var/i "errors", 31 0;
+v0x64e074cdded0_0 .net/s "out0", 31 0, L_0x64e074cde3f0;  1 drivers
+v0x64e074cddf90_0 .net/s "out1", 31 0, L_0x64e074cde4e0;  1 drivers
+v0x64e074cde0c0_0 .net/s "out2", 31 0, L_0x64e074cde580;  1 drivers
+v0x64e074cde1a0_0 .net/s "out3", 31 0, L_0x64e074cde650;  1 drivers
+v0x64e074cde280_0 .var/s "psum_signal_out", 127 0;
+v0x64e074cde350_0 .var "reset", 0 0;
+L_0x64e074cde3f0 .part L_0x64e074cdefc0, 0, 32;
+L_0x64e074cde4e0 .part L_0x64e074cdefc0, 32, 32;
+L_0x64e074cde580 .part L_0x64e074cdefc0, 64, 32;
+L_0x64e074cde650 .part L_0x64e074cdefc0, 96, 32;
+S_0x64e074cac7a0 .scope module, "deskew" "deskew_test" 3 27, 4 1 0, S_0x64e074cb0ea0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "Clk";
+    .port_info 1 /INPUT 1 "reset";
+    .port_info 2 /INPUT 128 "psum_signal_out";
+    .port_info 3 /OUTPUT 128 "accumulator_in";
+P_0x64e074cac980 .param/l "N" 0 4 1, +C4<00000000000000000000000000000100>;
+v0x64e074cdd420_0 .net "Clk", 0 0, v0x64e074cddc00_0;  1 drivers
+v0x64e074cdd4e0_0 .net/s "accumulator_in", 127 0, L_0x64e074cdefc0;  alias, 1 drivers
+v0x64e074cdd580_0 .net/s "accumulator_in_reordered", 127 0, L_0x64e074cdf250;  1 drivers
+v0x64e074cdd620_0 .net/s "deskew_in", 127 0, L_0x64e074cde990;  1 drivers
+v0x64e074cdd6f0_0 .net/s "psum_signal_out", 127 0, v0x64e074cde280_0;  1 drivers
+v0x64e074cdd7e0_0 .net "reset", 0 0, v0x64e074cde350_0;  1 drivers
+L_0x64e074cde750 .part v0x64e074cde280_0, 96, 32;
+L_0x64e074cde820 .part v0x64e074cde280_0, 64, 32;
+L_0x64e074cde8c0 .part v0x64e074cde280_0, 32, 32;
+L_0x64e074cde990 .concat8 [ 32 32 32 32], L_0x64e074cde750, L_0x64e074cde820, L_0x64e074cde8c0, L_0x64e074cdeb80;
+L_0x64e074cdeb80 .part v0x64e074cde280_0, 0, 32;
+L_0x64e074cdec70 .part L_0x64e074cdf250, 96, 32;
+L_0x64e074cdeda0 .part L_0x64e074cdf250, 64, 32;
+L_0x64e074cdee40 .part L_0x64e074cdf250, 32, 32;
+L_0x64e074cdefc0 .concat8 [ 32 32 32 32], L_0x64e074cdec70, L_0x64e074cdeda0, L_0x64e074cdee40, L_0x64e074cdf100;
+L_0x64e074cdf100 .part L_0x64e074cdf250, 0, 32;
+S_0x64e074caca20 .scope module, "Deskew" "skew_feeder" 4 15, 5 1 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "Clk";
+    .port_info 1 /INPUT 1 "reset";
+    .port_info 2 /INPUT 128 "signal_in";
+    .port_info 3 /OUTPUT 128 "signal_out";
+P_0x64e074ca2080 .param/l "N" 0 5 1, +C4<00000000000000000000000000000100>;
+P_0x64e074ca20c0 .param/l "WIDTH" 0 5 1, +C4<00000000000000000000000000100000>;
+v0x64e074cba6b0_0 .net "Clk", 0 0, v0x64e074cddc00_0;  alias, 1 drivers
+v0x64e074cba8e0_0 .net *"_ivl_10", 31 0, L_0x64e074cdf410;  1 drivers
+v0x64e074cdaf60_0 .var/i "i", 31 0;
+v0x64e074cdb020_0 .var/i "j", 31 0;
+v0x64e074cdb100_0 .net "reset", 0 0, v0x64e074cde350_0;  alias, 1 drivers
+v0x64e074cdb210_0 .net/s "signal_in", 127 0, L_0x64e074cde990;  alias, 1 drivers
+v0x64e074cdb2d0_0 .net/s "signal_out", 127 0, L_0x64e074cdf250;  alias, 1 drivers
+v0x64e074cdb390 .array/s "skew_array", 8 0, 31 0;
+E_0x64e074caec00 .event posedge, v0x64e074cba6b0_0;
+v0x64e074cdb390_0 .array/port v0x64e074cdb390, 0;
+v0x64e074cdb390_4 .array/port v0x64e074cdb390, 4;
+v0x64e074cdb390_8 .array/port v0x64e074cdb390, 8;
+L_0x64e074cdf250 .concat8 [ 32 32 32 32], L_0x64e074cdf410, v0x64e074cdb390_0, v0x64e074cdb390_4, v0x64e074cdb390_8;
+L_0x64e074cdf410 .part L_0x64e074cde990, 0, 32;
+S_0x64e074c6c500 .scope generate, "genblk1[0]" "genblk1[0]" 5 12, 5 12 0, S_0x64e074caca20;
+ .timescale -9 -12;
+P_0x64e074c6c6e0 .param/l "k" 1 5 12, +C4<00>;
+v0x64e074cb8ed0_0 .net *"_ivl_2", 31 0, v0x64e074cdb390_0;  1 drivers
+S_0x64e074cda8c0 .scope generate, "genblk1[1]" "genblk1[1]" 5 12, 5 12 0, S_0x64e074caca20;
+ .timescale -9 -12;
+P_0x64e074cdaae0 .param/l "k" 1 5 12, +C4<01>;
+v0x64e074cba2d0_0 .net *"_ivl_2", 31 0, v0x64e074cdb390_4;  1 drivers
+S_0x64e074cdabe0 .scope generate, "genblk1[2]" "genblk1[2]" 5 12, 5 12 0, S_0x64e074caca20;
+ .timescale -9 -12;
+P_0x64e074cdade0 .param/l "k" 1 5 12, +C4<010>;
+v0x64e074cba4b0_0 .net *"_ivl_2", 31 0, v0x64e074cdb390_8;  1 drivers
+S_0x64e074cdb640 .scope generate, "genblk1[0]" "genblk1[0]" 4 11, 4 11 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdb860 .param/l "g" 1 4 11, +C4<00>;
+v0x64e074cdb920_0 .net *"_ivl_0", 31 0, L_0x64e074cde750;  1 drivers
+S_0x64e074cdba00 .scope generate, "genblk1[1]" "genblk1[1]" 4 11, 4 11 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdbc00 .param/l "g" 1 4 11, +C4<01>;
+v0x64e074cdbcc0_0 .net *"_ivl_0", 31 0, L_0x64e074cde820;  1 drivers
+S_0x64e074cdbda0 .scope generate, "genblk1[2]" "genblk1[2]" 4 11, 4 11 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdbfa0 .param/l "g" 1 4 11, +C4<010>;
+v0x64e074cdc080_0 .net *"_ivl_0", 31 0, L_0x64e074cde8c0;  1 drivers
+S_0x64e074cdc160 .scope generate, "genblk1[3]" "genblk1[3]" 4 11, 4 11 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdc3b0 .param/l "g" 1 4 11, +C4<011>;
+v0x64e074cdc490_0 .net *"_ivl_0", 31 0, L_0x64e074cdeb80;  1 drivers
+S_0x64e074cdc570 .scope generate, "genblk2[0]" "genblk2[0]" 4 22, 4 22 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdc770 .param/l "g2" 1 4 22, +C4<00>;
+v0x64e074cdc850_0 .net *"_ivl_0", 31 0, L_0x64e074cdec70;  1 drivers
+S_0x64e074cdc930 .scope generate, "genblk2[1]" "genblk2[1]" 4 22, 4 22 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdcb30 .param/l "g2" 1 4 22, +C4<01>;
+v0x64e074cdcc10_0 .net *"_ivl_0", 31 0, L_0x64e074cdeda0;  1 drivers
+S_0x64e074cdccf0 .scope generate, "genblk2[2]" "genblk2[2]" 4 22, 4 22 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdcef0 .param/l "g2" 1 4 22, +C4<010>;
+v0x64e074cdcfd0_0 .net *"_ivl_0", 31 0, L_0x64e074cdee40;  1 drivers
+S_0x64e074cdd0b0 .scope generate, "genblk2[3]" "genblk2[3]" 4 22, 4 22 0, S_0x64e074cac7a0;
+ .timescale -9 -12;
+P_0x64e074cdc360 .param/l "g2" 1 4 22, +C4<011>;
+v0x64e074cdd340_0 .net *"_ivl_0", 31 0, L_0x64e074cdf100;  1 drivers
+S_0x64e074cdd900 .scope task, "feed" "feed" 3 39, 3 39 0, S_0x64e074cb0ea0;
+ .timescale -9 -12;
+v0x64e074cddb20_0 .var/s "in", 127 0;
+E_0x64e074cad790 .event negedge, v0x64e074cba6b0_0;
+TD_deskew_test_tb.feed ;
+    %wait E_0x64e074cad790;
+    %load/vec4 v0x64e074cddb20_0;
+    %store/vec4 v0x64e074cde280_0, 0, 128;
+    %end;
+    .scope S_0x64e074caca20;
+T_1 ;
+    %wait E_0x64e074caec00;
+    %load/vec4 v0x64e074cdb100_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x64e074cdaf60_0, 0, 32;
+T_1.2 ;
+    %load/vec4 v0x64e074cdaf60_0;
+    %cmpi/s 3, 0, 32;
+    %jmp/0xz T_1.3, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x64e074cdb020_0, 0, 32;
+T_1.4 ;
+    %load/vec4 v0x64e074cdb020_0;
+    %cmpi/s 3, 0, 32;
+    %jmp/0xz T_1.5, 5;
+    %pushi/vec4 0, 0, 32;
+    %load/vec4 v0x64e074cdaf60_0;
+    %pad/s 34;
+    %pad/s 36;
+    %muli 3, 0, 36;
+    %pad/s 37;
+    %load/vec4 v0x64e074cdb020_0;
+    %pad/s 37;
+    %add;
+    %ix/vec4/s 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x64e074cdb390, 0, 4;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x64e074cdb020_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v0x64e074cdb020_0, 0, 32;
+    %jmp T_1.4;
+T_1.5 ;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x64e074cdaf60_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v0x64e074cdaf60_0, 0, 32;
+    %jmp T_1.2;
+T_1.3 ;
+    %jmp T_1.1;
+T_1.0 ;
+    %pushi/vec4 1, 0, 32;
+    %store/vec4 v0x64e074cdaf60_0, 0, 32;
+T_1.6 ;
+    %load/vec4 v0x64e074cdaf60_0;
+    %cmpi/s 3, 0, 32;
+    %jmp/0xz T_1.7, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x64e074cdb020_0, 0, 32;
+T_1.8 ;
+    %load/vec4 v0x64e074cdb020_0;
+    %cmpi/s 3, 0, 32;
+    %jmp/0xz T_1.9, 5;
+    %load/vec4 v0x64e074cdb020_0;
+    %pad/s 34;
+    %pad/s 36;
+    %muli 3, 0, 36;
+    %pad/s 37;
+    %load/vec4 v0x64e074cdaf60_0;
+    %subi 1, 0, 32;
+    %pad/s 37;
+    %add;
+    %ix/vec4/s 4;
+    %load/vec4a v0x64e074cdb390, 4;
+    %load/vec4 v0x64e074cdb020_0;
+    %pad/s 34;
+    %pad/s 36;
+    %muli 3, 0, 36;
+    %pad/s 37;
+    %load/vec4 v0x64e074cdaf60_0;
+    %pad/s 37;
+    %add;
+    %ix/vec4/s 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x64e074cdb390, 0, 4;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x64e074cdb020_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v0x64e074cdb020_0, 0, 32;
+    %jmp T_1.8;
+T_1.9 ;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x64e074cdaf60_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v0x64e074cdaf60_0, 0, 32;
+    %jmp T_1.6;
+T_1.7 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x64e074cdaf60_0, 0, 32;
+T_1.10 ;
+    %load/vec4 v0x64e074cdaf60_0;
+    %cmpi/s 3, 0, 32;
+    %jmp/0xz T_1.11, 5;
+    %load/vec4 v0x64e074cdb210_0;
+    %load/vec4 v0x64e074cdaf60_0;
+    %addi 1, 0, 32;
+    %pad/s 37;
+    %muli 32, 0, 37;
+    %part/s 32;
+    %load/vec4 v0x64e074cdaf60_0;
+    %pad/s 34;
+    %pad/s 36;
+    %muli 3, 0, 36;
+    %ix/vec4/s 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x64e074cdb390, 0, 4;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x64e074cdaf60_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v0x64e074cdaf60_0, 0, 32;
+    %jmp T_1.10;
+T_1.11 ;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0x64e074cb0ea0;
+T_2 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x64e074cdde00_0, 0, 32;
+    %end;
+    .thread T_2, $init;
+    .scope S_0x64e074cb0ea0;
+T_3 ;
+    %vpi_call/w 3 22 "$dumpfile", "deskew_test.vcd" {0 0 0};
+    %vpi_call/w 3 23 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x64e074cb0ea0 {0 0 0};
+    %end;
+    .thread T_3;
+    .scope S_0x64e074cb0ea0;
+T_4 ;
+    %delay 5000, 0;
+    %load/vec4 v0x64e074cddc00_0;
+    %inv;
+    %store/vec4 v0x64e074cddc00_0, 0, 1;
+    %jmp T_4;
+    .thread T_4;
+    .scope S_0x64e074cb0ea0;
+T_5 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x64e074cddc00_0, 0, 1;
+    %vpi_call/w 3 47 "$monitor", "t=%0t out=[%0d %0d %0d %0d]", $time, v0x64e074cdded0_0, v0x64e074cddf90_0, v0x64e074cde0c0_0, v0x64e074cde1a0_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x64e074cde350_0, 0, 1;
+    %wait E_0x64e074cad790;
+    %wait E_0x64e074cad790;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x64e074cde350_0, 0, 1;
+    %pushi/vec4 100, 0, 128;
+    %store/vec4 v0x64e074cddb20_0, 0, 128;
+    %fork TD_deskew_test_tb.feed, S_0x64e074cdd900;
+    %join;
+    %pushi/vec4 3355443200, 0, 120;
+    %concati/vec4 100, 0, 8;
+    %store/vec4 v0x64e074cddb20_0, 0, 128;
+    %fork TD_deskew_test_tb.feed, S_0x64e074cdd900;
+    %join;
+    %pushi/vec4 2516582400, 0, 87;
+    %concati/vec4 3355443200, 0, 33;
+    %concati/vec4 100, 0, 8;
+    %store/vec4 v0x64e074cddb20_0, 0, 128;
+    %fork TD_deskew_test_tb.feed, S_0x64e074cdd900;
+    %join;
+    %pushi/vec4 3355443200, 0, 55;
+    %concati/vec4 2516582400, 0, 32;
+    %concati/vec4 3355443200, 0, 33;
+    %concati/vec4 100, 0, 8;
+    %store/vec4 v0x64e074cddb20_0, 0, 128;
+    %fork TD_deskew_test_tb.feed, S_0x64e074cdd900;
+    %join;
+    %wait E_0x64e074cad790;
+    %wait E_0x64e074cad790;
+    %wait E_0x64e074cad790;
+    %wait E_0x64e074cad790;
+    %vpi_call/w 3 60 "$finish" {0 0 0};
+    %end;
+    .thread T_5;
+    .scope S_0x64e074cb0ea0;
+T_6 ;
+    %delay 500000000, 0;
+    %vpi_call/w 3 66 "$display", "TIMEOUT - done never asserted" {0 0 0};
+    %vpi_call/w 3 67 "$finish" {0 0 0};
+    %end;
+    .thread T_6;
+# The file index is used to find the file name in the following table.
+:file_names 6;
+    "N/A";
+    "<interactive>";
+    "-";
+    "deskew_test_tb.sv";
+    "deskew_test.sv";
+    "skew_feeder.sv";
